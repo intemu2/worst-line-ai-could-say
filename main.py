@@ -31,6 +31,7 @@ def main() -> None:
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert "\n" not in ENTRY, "entry must be a single line"
     assert len(ENTRY) == 122, "entry must be exactly 122 characters"
+    assert ENTRY == ENTRY.strip(), "entry must not have leading/trailing whitespace"
     ENTRY.encode("utf-8")
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
